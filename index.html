@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil Partageable - Créez et partagez votre profil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .card-title {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .question-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        #linkContainer {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            word-break: break-all;
+        }
+        
+        #profileLink {
+            color: #2575fc;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        #profileLink:hover {
+            text-decoration: underline;
+        }
+        
+        .profile-display {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #6a11cb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .profile-bio {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .questions-section {
+            margin-top: 30px;
+        }
+        
+        .friend-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+        }
+        
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff8e1;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .message-author {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        
+        .facebook { background-color: #3b5998; }
+        .twitter { background-color: #1da1f2; }
+        .whatsapp { background-color: #25d366; }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-user-circle"></i> Mon Profil Partageable</h1>
+            <p class="subtitle">Créez votre profil personnel, générez un lien unique et partagez-le avec vos amis. Ils pourront répondre à des questions sur vous et vous laisser un message personnel.</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Section création de profil -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-user-edit"></i> Créer votre profil</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="fullName">Nom complet *</label>
+                        <input type="text" id="fullName" required placeholder="Votre nom et prénom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" placeholder="votre@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthdate">Date de naissance</label>
+                        <input type="date" id="birthdate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">Ville</label>
+                        <input type="text" id="city" placeholder="Votre ville de résidence">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">Biographie</label>
+                        <textarea id="bio" placeholder="Parlez un peu de vous... vos passions, vos centres d'intérêt"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hobbies">Centres d'intérêt (séparés par des virgules)</label>
+                        <input type="text" id="hobbies" placeholder="ex: Musique, Sport, Voyage, Cinéma">
+                    </div>
+                    
+                    <h3 class="card-title" style="font-size: 1.3rem; margin-top: 30px;">
+                        <i class="fas fa-question-circle"></i> Questions pour vos amis
+                    </h3>
+                    <p>Ces questions seront posées à vos amis pour voir s'ils vous connaissent bien.</p>
+                    
+                    <div id="questionsContainer">
+                        <div class="question-item">
+                            <label>Question 1</label>
+                            <input type="text" class="question" placeholder="Ex: Quelle est ma couleur préférée?" value="Quelle est ma couleur préférée?">
+                        </div>
+                        <div class="question-item">
+                            <label>Question 2</label>
+                            <input type="text" class="question" placeholder="Ex: Quel est mon plat préféré?" value="Quel est mon plat préféré?">
+                        </div>
+                        <div class="question-item">
+                            <label>Question 3</label>
+                            <input type="text" class="question" placeholder="Ex: Où ai-je passé mes dernières vacances?" value="Où ai-je passé mes dernières vacances?">
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="addQuestion" class="btn" style="background: #28a745; margin-top: 10px;">
+                        <i class="fas fa-plus"></i> Ajouter une question
+                    </button>
+                    
+                    <button type="submit" class="btn" style="margin-top: 25px; width: 100%;">
+                        <i class="fas fa-link"></i> Générer mon lien partageable
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Section aperçu et lien -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-eye"></i> Aperçu et partage</h2>
+                
+                <div id="profilePreview" class="hidden">
+                    <div class="profile-display">
+                        <div class="profile-header">
+                            <div class="avatar" id="previewAvatar">JD</div>
+                            <div>
+                                <h2 class="profile-name" id="previewName">John Doe</h2>
+                                <p id="previewLocation">Paris, France</p>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-bio">
+                            <p id="previewBio">Bio de l'utilisateur...</p>
+                            <p id="previewHobbies"><strong>Centres d'intérêt:</strong> Musique, Sport, Voyage</p>
+                        </div>
+                        
+                        <div class="questions-section">
+                            <h3>Questions pour mes amis:</h3>
+                            <div id="previewQuestions">
+                                <!-- Les questions seront ajoutées ici dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="linkContainer">
+                        <p><strong>Votre lien partageable:</strong></p>
+                        <a id="profileLink" href="#" target="_blank">https://monprofilpartageable.com/profil/12345</a>
+                        
+                        <p style="margin-top: 15px;">Partagez ce lien avec vos amis pour qu'ils puissent répondre à vos questions et vous laisser un message!</p>
+                        
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn facebook" id="shareFB">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </a>
+                            <a href="#" class="share-btn twitter" id="shareTwitter">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="#" class="share-btn whatsapp" id="shareWhatsApp">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="noProfileMessage">
+                    <p>Votre profil s'affichera ici après que vous aurez rempli le formulaire et généré votre lien.</p>
+                    <p>Une fois votre profil créé, vous recevrez un lien unique à partager avec vos amis.</p>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <i class="fas fa-share-alt" style="font-size: 4rem; color: #ddd;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section pour les amis (simulée) -->
+        <div class="card hidden" id="friendSection">
+            <h2 class="card-title"><i class="fas fa-users"></i> Répondre aux questions et laisser un message</h2>
+            <p>Cette section simule ce que verront vos amis lorsqu'ils cliqueront sur votre lien.</p>
+            
+            <div class="profile-display" style="margin-bottom: 30px;">
+                <div class="profile-header">
+                    <div class="avatar" id="friendPreviewAvatar">JD</div>
+                    <div>
+                        <h2 class="profile-name" id="friendPreviewName">John Doe</h2>
+                        <p id="friendPreviewLocation">Paris, France</p>
+                    </div>
+                </div>
+                
+                <div class="profile-bio">
+                    <p id="friendPreviewBio">Bio de l'utilisateur...</p>
+                </div>
+            </div>
+            
+            <form id="friendForm">
+                <h3>Questions sur <span id="friendName">John</span>:</h3>
+                
+                <div id="friendQuestionsContainer">
+                    <!-- Les questions seront ajoutées ici dynamiquement -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="friendNameInput">Votre nom</label>
+                    <input type="text" id="friendNameInput" required placeholder="Votre nom">
+                </div>
+                
+                <div class="form-group">
+                    <label for="personalMessage">Message personnel pour <span id="friendName2">John</span></label>
+                    <textarea id="personalMessage" placeholder="Écrivez un message personnel pour votre ami..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Envoyer mes réponses et mon message
+                </button>
+            </form>
+            
+            <div class="message hidden" id="submittedMessage">
+                <h3><i class="fas fa-check-circle"></i> Merci pour vos réponses!</h3>
+                <p>Votre message a été envoyé à <span id="recipientName">John</span>.</p>
+                <p><strong>Vos réponses ont été enregistrées et seront visibles par votre ami.</strong></p>
+                <button class="btn" id="newResponse" style="margin-top: 15px;">
+                    <i class="fas fa-redo"></i> Soumettre une nouvelle réponse
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Mon Profil Partageable &copy; 2023 - Créez et partagez votre profil avec vos amis</p>
+            <p>Ce projet est une démonstration. Les données sont stockées localement dans votre navigateur.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Générer un ID unique pour le profil
+        function generateProfileId() {
+            return 'profil_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Initialiser les données
+        let userProfile = null;
+        let profileId = null;
+        let questionsCount = 3;
+        
+        // Éléments DOM
+        const profileForm = document.getElementById('profileForm');
+        const profilePreview = document.getElementById('profilePreview');
+        const noProfileMessage = document.getElementById('noProfileMessage');
+        const friendSection = document.getElementById('friendSection');
+        const addQuestionBtn = document.getElementById('addQuestion');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const previewQuestions = document.getElementById('previewQuestions');
+        const friendQuestionsContainer = document.getElementById('friendQuestionsContainer');
+        const friendForm = document.getElementById('friendForm');
+        const submittedMessage = document.getElementById('submittedMessage');
+        const newResponseBtn = document.getElementById('newResponse');
+        
+        // Ajouter une nouvelle question
+        addQuestionBtn.addEventListener('click', function() {
+            questionsCount++;
+            const newQuestion = document.createElement('div');
+            newQuestion.className = 'question-item';
+            newQuestion.innerHTML = `
+                <label>Question ${questionsCount}</label>
+                <input type="text" class="question" placeholder="Ex: Quel est mon film préféré?">
+            `;
+            questionsContainer.appendChild(newQuestion);
+        });
+        
+        // Gérer la soumission du formulaire de profil
+        profileForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les données du formulaire
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const city = document.getElementById('city').value;
+            const bio = document.getElementById('bio').value;
+            const hobbies = document.getElementById('hobbies').value;
+            
+            // Récupérer les questions
+            const questionInputs = document.querySelectorAll('.question');
+            const questions = [];
+            questionInputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    questions.push(input.value.trim());
+                }
+            });
+            
+            // Générer un ID de profil unique
+            profileId = generateProfileId();
+            
+            // Créer l'objet profil
+            userProfile = {
+                id: profileId,
+                fullName,
+                email,
+                birthdate,
+                city,
+                bio,
+                hobbies,
+                questions,
+                createdAt: new Date().toISOString(),
+                responses: [] // Stockera les réponses des amis
+            };
+            
+            // Sauvegarder dans le localStorage
+            localStorage.setItem(profileId, JSON.stringify(userProfile));
+            
+            // Mettre à jour l'aperçu
+            updateProfilePreview();
+            
+            // Générer le lien
+            const baseUrl = window.location.origin + window.location.pathname;
+            const profileLink = `${baseUrl}?profile=${profileId}`;
+            document.getElementById('profileLink').href = profileLink;
+            document.getElementById('profileLink').textContent = profileLink;
+            
+            // Configurer les boutons de partage
+            const shareText = `Répondez à mes questions et laissez-moi un message sur mon profil!`;
+            document.getElementById('shareFB').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(profileLink)}&quote=${encodeURIComponent(shareText)}`;
+            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(profileLink)}&text=${encodeURIComponent(shareText)}`;
+            document.getElementById('shareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + profileLink)}`;
+            
+            // Afficher l'aperçu et masquer le message
+            profilePreview.classList.remove('hidden');
+            noProfileMessage.classList.add('hidden');
+            
+            // Afficher la section ami si nous sommes dans le mode "ami"
+            checkUrlForProfile();
+        });
+        
+        // Mettre à jour l'aperçu du profil
+        function updateProfilePreview() {
+            if (!userProfile) return;
+            
+            // Initiales pour l'avatar
+            const names = userProfile.fullName.split(' ');
+            const initials = names[0].charAt(0) + (names[1] ? names[1].charAt(0) : '');
+            document.getElementById('previewAvatar').textContent = initials;
+            document.getElementById('friendPreviewAvatar').textContent = initials;
+            
+            // Nom
+            document.getElementById('previewName').textContent = userProfile.fullName;
+            document.getElementById('friendPreviewName').textContent = userProfile.fullName;
+            document.getElementById('friendName').textContent = names[0];
+            document.getElementById('friendName2').textContent = names[0];
+            document.getElementById('recipientName').textContent = names[0];
+            
+            // Ville
+            const locationText = userProfile.city ? userProfile.city + (userProfile.birthdate ? ` • ${calculateAge(userProfile.birthdate)} ans` : '') : '';
+            document.getElementById('previewLocation').textContent = locationText;
+            document.getElementById('friendPreviewLocation').textContent = locationText;
+            
+            // Bio
+            document.getElementById('previewBio').textContent = userProfile.bio || 'Aucune biographie fournie.';
+            document.getElementById('friendPreviewBio').textContent = userProfile.bio || 'Aucune biographie fournie.';
+            
+            // Centres d'intérêt
+            const hobbiesText = userProfile.hobbies ? `<strong>Centres d'intérêt:</strong> ${userProfile.hobbies}` : '';
+            document.getElementById('previewHobbies').innerHTML = hobbiesText;
+            
+            // Questions dans l'aperçu
+            previewQuestions.innerHTML = '';
+            userProfile.questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'friend-question';
+                questionElement.innerHTML = `<strong>${index + 1}. ${question}</strong>`;
+                previewQuestions.appendChild(questionElement);
+            });
+            
+            // Questions pour la section ami
+            friendQuestionsContainer.innerHTML = '';
+            userProfile.questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'form-group';
+                questionElement.innerHTML = `
+                    <label>${index + 1}. ${question}</label>
+                    <input type="text" class="friend-answer" data-question="${index}" placeholder="Votre réponse..." required>
+                `;
+                friendQuestionsContainer.appendChild(questionElement);
+            });
+        }
+        
+        // Calculer l'âge à partir de la date de naissance
+        function calculateAge(birthdate) {
+            if (!birthdate) return '';
+            const birthDate = new Date(birthdate);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+        
+        // Vérifier l'URL pour un ID de profil (mode ami)
+        function checkUrlForProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const profileParam = urlParams.get('profile');
+            
+            if (profileParam && localStorage.getItem(profileParam)) {
+                // Charger le profil depuis le localStorage
+                userProfile = JSON.parse(localStorage.getItem(profileParam));
+                profileId = profileParam;
+                
+                // Mettre à jour l'aperçu
+                updateProfilePreview();
+                
+                // Afficher la section ami et masquer le formulaire de création
+                friendSection.classList.remove('hidden');
+                profileForm.parentElement.classList.add('hidden');
+                profilePreview.parentElement.classList.add('hidden');
+                document.querySelector('header').classList.add('hidden');
+                
+                // Ajouter un bouton pour créer son propre profil
+                const createOwnProfileBtn = document.createElement('a');
+                createOwnProfileBtn.href = window.location.pathname;
+                createOwnProfileBtn.className = 'btn';
+                createOwnProfileBtn.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon propre profil';
+                createOwnProfileBtn.style.marginTop = '20px';
+                createOwnProfileBtn.style.display = 'inline-block';
+                friendSection.appendChild(createOwnProfileBtn);
+            }
+        }
+        
+        // Gérer la soumission du formulaire ami
+        friendForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const friendName = document.getElementById('friendNameInput').value;
+            const personalMessage = document.getElementById('personalMessage').value;
+            
+            // Récupérer les réponses aux questions
+            const answerInputs = document.querySelectorAll('.friend-answer');
+            const answers = [];
+            answerInputs.forEach(input => {
+                answers.push({
+                    questionIndex: parseInt(input.dataset.question),
+                    question: userProfile.questions[parseInt(input.dataset.question)],
+                    answer: input.value
+                });
+            });
+            
+            // Créer la réponse de l'ami
+            const friendResponse = {
+                friendName,
+                personalMessage,
+                answers,
+                submittedAt: new Date().toISOString()
+            };
+            
+            // Ajouter la réponse au profil
+            if (!userProfile.responses) {
+                userProfile.responses = [];
+            }
+            userProfile.responses.push(friendResponse);
+            
+            // Mettre à jour le localStorage
+            localStorage.setItem(profileId, JSON.stringify(userProfile));
+            
+            // Afficher le message de confirmation
+            friendForm.classList.add('hidden');
+            submittedMessage.classList.remove('hidden');
+            
+            // Afficher un récapitulatif des réponses
+            let answersSummary = '<div style="margin-top: 15px;">';
+            answers.forEach((answer, index) => {
+                answersSummary += `<p><strong>${index + 1}. ${answer.question}</strong><br>${answer.answer}</p>`;
+            });
+            answersSummary += '</div>';
+            
+            submittedMessage.innerHTML += answersSummary;
+        });
+        
+        // Réinitialiser le formulaire ami pour une nouvelle réponse
+        newResponseBtn.addEventListener('click', function() {
+            friendForm.reset();
+            friendForm.classList.remove('hidden');
+            submittedMessage.classList.add('hidden');
+        });
+        
+        // Initialiser la page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si nous sommes en mode "ami"
+            checkUrlForProfile();
+            
+            // Si nous sommes sur la page principale, vérifier s'il y a un profil récent
+            if (!userProfile) {
+                const recentProfileId = localStorage.getItem('recentProfile');
+                if (recentProfileId && localStorage.getItem(recentProfileId)) {
+                    userProfile = JSON.parse(localStorage.getItem(recentProfileId));
+                    profileId = recentProfileId;
+                    updateProfilePreview();
+                    profilePreview.classList.remove('hidden');
+                    noProfileMessage.classList.add('hidden');
+                    
+                    // Mettre à jour le lien
+                    const baseUrl = window.location.origin + window.location.pathname;
+                    const profileLink = `${baseUrl}?profile=${profileId}`;
+                    document.getElementById('profileLink').href = profileLink;
+                    document.getElementById('profileLink').textContent = profileLink;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
